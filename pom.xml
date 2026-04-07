@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.jsonbug</groupId>
+    <artifactId>json-bug-demo</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>CVE-2023-5072 Reachability Demo</name>
+    <description>
+        Тестовый проект для анализа достижимости CVE-2023-5072.
+        Уязвимая зависимость: org.json:json &lt;= 20230618.
+    </description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!--
+            VULNERABLE DEPENDENCY: org.json:json <= 20230618
+            CVE-2023-5072 — DoS via JSONObject(String) / JSONObject(JSONTokener)
+            CVSS 7.5 / High / CWE-770
+            Fix: upgrade to >= 20231013
+        -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20230227</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>org.jsonbug.demo.App</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
